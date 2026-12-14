@@ -1,6 +1,41 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, Leaf, Coffee, Settings2, Wind, MapPin } from 'lucide-react';
+import { Leaf, MapPin, Users, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+
+const chapters = [
+  {
+    title: 'Los pueblos guaraníes y la yerba mate',
+    icon: MapPin,
+    paragraphs: [
+      'Antes de la llegada de los europeos, los pueblos guaraníes de la región donde hoy se encuentran Paraguay, el noreste argentino y el sur de Brasil ya conocían y utilizaban la yerba mate, o ka’a. Sus hojas se consumían de distintas maneras, entre ellas como bebida.',
+      'El conocimiento de la planta, su recolección y preparación formaba parte de prácticas compartidas entre comunidades. Los pueblos guaraníes siguen vivos y mantienen culturas y tradiciones diversas en la región.'
+    ]
+  },
+  {
+    title: 'Creencias y relatos de origen',
+    icon: BookOpen,
+    paragraphs: [
+      'En distintas tradiciones orales guaraníes existen relatos que explican el origen de la yerba mate y su importancia para la vida en comunidad. Algunas versiones presentan la planta como un regalo de divinidades y la vinculan con la hospitalidad y el encuentro.',
+      'Estos relatos forman parte de la memoria cultural de las comunidades. Como sucede con otras tradiciones orales, existen distintas versiones y no deben confundirse con una explicación histórica única sobre el origen de la planta.'
+    ]
+  },
+  {
+    title: 'La yerba en tiempos coloniales',
+    icon: Leaf,
+    paragraphs: [
+      'Durante la época colonial, el consumo de yerba se extendió entre poblaciones no indígenas y se convirtió en una actividad comercial importante. Los conocimientos y el trabajo de los pueblos guaraníes fueron fundamentales en esa expansión.',
+      'En los siglos XVII y XVIII, las misiones jesuíticas desarrollaron el cultivo de la yerba en la región. Tras la expulsión de los jesuitas en 1767, la producción y el comercio continuaron bajo otras formas de organización.'
+    ]
+  },
+  {
+    title: 'Una costumbre compartida',
+    icon: Users,
+    paragraphs: [
+      'Con el tiempo, el mate se integró a la vida cotidiana de diferentes sectores sociales y se difundió por el Río de la Plata y otras zonas de Sudamérica. Sus formas de preparación y consumo variaron según el lugar y la época.',
+      'Hoy el mate sigue reuniendo a personas de distintas generaciones. Su historia combina la herencia de los pueblos originarios con los cambios sociales y culturales de la región.'
+    ]
+  }
+];
 
 const HistoriaDelMate = () => {
   const navigate = useNavigate();
@@ -39,9 +74,9 @@ const HistoriaDelMate = () => {
         `}</style>
         <div style={styles.heroOverlay}></div>
         <div style={styles.heroContent}>
-          <p className="force-black-text" style={styles.kicker}>La Herencia Sagrada</p>
-          <h1 className="force-black-text" style={styles.title}>Historia y Mística del Mate</h1>
-          <p style={styles.subtitle}>De la selva paranaense a tu mesa. La infusión milenaria que forjó la identidad de un continente.</p>
+          <p className="force-black-text" style={styles.kicker}>Una historia compartida</p>
+          <h1 className="force-black-text" style={styles.title}>Historia del mate</h1>
+          <p style={styles.subtitle}>De los pueblos guaraníes a las rondas de hoy: una historia de conocimientos, encuentros y tradiciones.</p>
         </div>
       </header>
 
@@ -49,112 +84,23 @@ const HistoriaDelMate = () => {
       <main style={styles.main}>
         <div style={styles.cardsContainer}>
           
-          {/* Orígenes */}
-          <section className="history-card" style={styles.card}>
-            <div className="bg-icon" style={styles.bgIcon}><MapPin size={200} /></div>
-            <div style={styles.cardContent}>
-              <div className="small-drop-cap" style={styles.smallIcon}><MapPin size={32} color="var(--color-accent)" /></div>
-              <h2 style={styles.cardTitle}>El Origen: El Regalo de Caá Yarí</h2>
-              <p style={styles.text}>
-                Mucho antes de que los europeos pisaran suelo sudamericano, las tribus Tupí-Guaraní ya conocían los secretos de la selva paranaense. Ellos no descubrieron la yerba mate (el <strong>"Ka’a"</strong>), creían que les fue obsequiada por los dioses. Según la leyenda, la deidad Tupá premió la hospitalidad de un anciano chamán regalándole una planta que garantizaría vitalidad y amistad eterna a su pueblo, dejando a su hija Caá Yarí como la diosa protectora de los yerbales.
-              </p>
-              <p style={styles.text}>
-                Para los guaraníes, el mate no era solo nutrición, era un vehículo espiritual que unía a la tribu, daba resistencia física a los guerreros y se utilizaba en ceremonias sagradas. La masticaban cruda o la preparaban en infusiones frías usando cuencos hechos de calabazas pequeñas.
-              </p>
-            </div>
-          </section>
-
-          {/* Expansión */}
-          <section className="history-card" style={styles.card}>
-            <div className="bg-icon" style={styles.bgIcon}><Leaf size={200} /></div>
-            <div style={styles.cardContent}>
-              <div className="small-drop-cap" style={styles.smallIcon}><Leaf size={32} color="var(--color-accent)" /></div>
-              <h2 style={styles.cardTitle}>Los Jesuitas y los Gauchos: La Expansión</h2>
-              <p style={styles.text}>
-                En el siglo XVII, los misioneros jesuitas descubrieron las impresionantes propiedades energéticas de la yerba. Aunque al principio la llamaron "hierba del demonio", pronto domesticaron su cultivo y monopolizaron su producción, creando inmensas plantaciones en lo que hoy es Misiones (Argentina), Paraguay y el sur de Brasil. Ellos bautizaron a la infusión como "Té de los Jesuitas".
-              </p>
-              <p style={styles.text}>
-                Fueron los <strong>Gauchos</strong> quienes, cabalgando solitarios por las vastas llanuras pampeanas, adoptaron el mate caliente como su compañero inseparable. El mate pasó a ser el fuego portátil, la pausa en la soledad y el lazo inquebrantable de hospitalidad alrededor del fogón. Así, el mate se coronó como la identidad indiscutida del Río de la Plata.
-              </p>
-            </div>
-          </section>
-
-          {/* Recipientes */}
-          <section className="history-card" style={styles.card}>
-            <div className="bg-icon" style={styles.bgIcon}><Coffee size={200} /></div>
-            <div style={styles.cardContent}>
-              <div className="small-drop-cap" style={styles.smallIcon}><Coffee size={32} color="var(--color-accent)" /></div>
-              <h2 style={styles.cardTitle}>El Recipiente: Mates Activos vs. Mates Pasivos</h2>
-              <p style={styles.text}>
-                El verdadero conocedor sabe que el recipiente (el "mate") no es un mero contenedor; es el crisol donde ocurre la alquimia. Dependiendo del material, un mate puede cambiar por completo el perfil de sabor de tu yerba.
-              </p>
-              
-              <div className="inner-grid" style={styles.grid}>
-                <div style={styles.innerCard}>
-                  <h3 style={styles.innerCardTitle}>Mates Activos</h3>
-                  <p style={styles.innerCardText}>
-                    <strong>Calabaza (Porongo) y Maderas (Algarrobo, Palo Santo).</strong><br/><br/>
-                    Se llaman "activos" porque están vivos. Tienen poros y resinas que interactúan químicamente con la yerba, aportando notas dulces, ahumadas o leñosas. Absorben los aceites esenciales con cada cebada, creando un historial de sabor único.
-                  </p>
-                </div>
-                <div style={styles.innerCard}>
-                  <h3 style={styles.innerCardTitle}>Mates Pasivos</h3>
-                  <p style={styles.innerCardText}>
-                    <strong>Vidrio, Cerámica, Acero Inoxidable, Plata y Alpaca.</strong><br/><br/>
-                    Son materiales impermeables que no transfieren absolutamente ningún sabor a la infusión. Lo que entra, sale. Son ideales si estás catando una yerba nueva, probando un blend frutal o si prefieres higiene impecable.
-                  </p>
-                </div>
+          {chapters.map(({ title, icon: Icon, paragraphs }) => (
+            <section key={title} className="history-card" style={styles.card}>
+              <div className="bg-icon" style={styles.bgIcon}>{React.createElement(Icon, { size: 200 })}</div>
+              <div style={styles.cardContent}>
+                <div className="small-drop-cap" style={styles.smallIcon}>{React.createElement(Icon, { size: 32, color: 'var(--color-accent)' })}</div>
+                <h2 style={styles.cardTitle}>{title}</h2>
+                {paragraphs.map((paragraph) => <p key={paragraph} style={styles.text}>{paragraph}</p>)}
               </div>
-            </div>
-          </section>
-
-          {/* Bombilla */}
-          <section className="history-card" style={styles.card}>
-            <div className="bg-icon" style={styles.bgIcon}><Wind size={200} /></div>
-            <div style={styles.cardContent}>
-              <div className="small-drop-cap" style={styles.smallIcon}><Wind size={32} color="var(--color-accent)" /></div>
-              <h2 style={styles.cardTitle}>La Bombilla: De la Caña a la Plata</h2>
-              <p style={styles.text}>
-                Los guaraníes originales no usaban bombillas metálicas; filtraban la infusión con los dientes o utilizaban pequeñas cañas huecas llamadas <em>"Takuapý"</em> que tenían una fina red de fibras vegetales en un extremo para bloquear las hojas.
-              </p>
-              <p style={styles.text}>
-                Con la llegada del metalurgia colonial, nacieron los filtros metálicos. Hoy existen diversas formas, pero el material lo es todo:
-                <br/><br/>
-                • <strong>Plata, Alpaca y Acero Quirúrgico:</strong> Son los reyes indiscutidos. No transmiten calor a los labios y no alteran el sabor (no dejan gusto metálico).<br/>
-                • <strong>Formatos:</strong> La bombilla "cuchara" es la más versátil, ideal para yerbas con mucho polvo (uruguayas y brasileñas) porque su amplia superficie de filtrado nunca se tapa y además sirve para "acomodar" la montañita.
-              </p>
-            </div>
-          </section>
-
-          {/* Variedades */}
-          <section className="history-card" style={styles.card}>
-            <div className="bg-icon" style={styles.bgIcon}><Settings2 size={200} /></div>
-            <div style={styles.cardContent}>
-              <div className="small-drop-cap" style={styles.smallIcon}><Settings2 size={32} color="var(--color-accent)" /></div>
-              <h2 style={styles.cardTitle}>Variedades de Yerba y Recomendaciones</h2>
-              <p style={styles.text}>No todas las yerbas nacen iguales. La molienda y el secado definen tu experiencia:</p>
-              
-              <div style={styles.listContainer}>
-                <div style={styles.listItem}>
-                  <h4 style={styles.listTitle}>Con Palo (Tradición Argentina)</h4>
-                  <p style={styles.listDesc}>Tiene hojas grandes, palo y poco polvo. El palo actúa como "esqueleto", evitando que la bombilla se tape y diluyendo el amargor. <strong>Ideal para:</strong> Principiantes y cebadas largas y suaves. <strong>Mate recomendado:</strong> Calabaza clásica o Algarrobo.</p>
-                </div>
-                
-                <div style={styles.listItem}>
-                  <h4 style={styles.listTitle}>Despalada o "Pura Hoja" (Estilo Uruguayo/Brasileño)</h4>
-                  <p style={styles.listDesc}>Sin palos, con un altísimo contenido de polvo y hojas molidas casi impalpables. Su sabor es excepcionalmente intenso, cremoso y espumoso, pero requiere mucha técnica para cebar sin que se tape. <strong>Ideal para:</strong> Bebedores experimentados. <strong>Mate recomendado:</strong> Porongo uruguayo (boca ancha) y bombilla cuchara.</p>
-                </div>
-                
-                <div style={styles.listItem}>
-                  <h4 style={styles.listTitle}>Barbacuá (El Sabor Ahumado)</h4>
-                  <p style={styles.listDesc}>Se seca artesanalmente exponiendo las hojas al fuego y humo de leñas aromáticas durante días. Tiene un perfil intenso, profundo y acaramelado, que recuerda a un buen whisky o un té Lapsang Souchong. <strong>Ideal para:</strong> Tardes frías de invierno. <strong>Mate recomendado:</strong> Palo Santo.</p>
-                </div>
-              </div>
-            </div>
-          </section>
+            </section>
+          ))}
 
         </div>
-        
+
+        <p style={styles.source}>
+          Fuente: <a href="https://yerbamateargentina.org.ar/es/El-%20mate%20-y%20-su%20-historia.html" target="_blank" rel="noreferrer" style={styles.sourceLink}>Instituto Nacional de la Yerba Mate</a>.
+        </p>
+
         <div style={{ textAlign: 'center', marginTop: '6rem', marginBottom: '2rem' }}>
           <button onClick={() => { window.scrollTo(0, 0); navigate('/'); }} className="hero-btn" style={styles.bottomButton}>
             Volver a la Tienda
@@ -309,6 +255,15 @@ const styles = {
     marginBottom: '1.5rem',
     opacity: 0.85,
     textAlign: 'justify',
+  },
+  source: {
+    marginTop: '2rem',
+    color: 'var(--color-text-muted)',
+    textAlign: 'center',
+  },
+  sourceLink: {
+    color: 'var(--color-accent)',
+    textDecoration: 'underline',
   },
   grid: {
     display: 'grid',

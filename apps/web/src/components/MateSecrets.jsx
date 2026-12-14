@@ -1,14 +1,14 @@
 import React from 'react';
-import { BookOpen, Droplets, Flame, ThermometerSun, MapPin, Compass } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, BookOpen, Droplets, Flame, ThermometerSun, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import RevealText from './RevealText';
 
 const secrets = [
   {
     id: 'origen',
     icon: <MapPin size={32} color="var(--color-accent)" />,
-    title: 'La Herencia Sagrada',
-    content: 'Descubierto por las tribus Tupí-Guaraní en el corazón de la selva paranaense, el "Ka’a" (yerba mate) era considerado un regalo viviente de los dioses. Más que una bebida, era un puente espiritual que forjaba hermandad y daba una resistencia sobrehumana a los guerreros en sus travesías.'
+    title: 'Los orígenes del mate',
+    content: 'Mucho antes de la colonización europea, los pueblos guaraníes conocían y utilizaban la yerba mate. Sus conocimientos y prácticas fueron el punto de partida de una tradición que se extendió por la región.'
   },
   {
     id: 'despertar',
@@ -31,8 +31,6 @@ const secrets = [
 ];
 
 const MateSecrets = () => {
-  const navigate = useNavigate();
-
   return (
     <section id="sabiduria" style={styles.section}>
       <div style={styles.container}>
@@ -60,14 +58,15 @@ const MateSecrets = () => {
         
         {/* Portal History Button */}
         <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-          <button 
+          <Link
             style={{...styles.bottomButton, display: 'inline-flex', alignItems: 'center', gap: '0.6rem'}}
-            onClick={() => navigate('/historia')}
+            to="/historia"
             className="history-portal-btn"
           >
-            <Compass size={20} />
-            Explorar la Historia y Mística
-          </button>
+            <BookOpen size={20} aria-hidden="true" />
+            Conocé la historia del mate
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
@@ -161,11 +160,11 @@ const styles = {
     opacity: 0.9
   },
   bottomButton: {
-    background: 'transparent',
-    color: 'var(--color-text)',
-    border: '1px solid var(--color-text)',
-    padding: '0.8rem 1.8rem',
-    borderRadius: '50px',
+    background: 'var(--color-primary)',
+    color: '#fff',
+    border: '1px solid var(--color-primary)',
+    padding: '1rem 1.5rem',
+    borderRadius: '6px',
     fontSize: '1rem',
     fontWeight: '600',
     cursor: 'pointer',
@@ -184,9 +183,13 @@ if (typeof document !== 'undefined') {
     }
     .history-portal-btn:hover {
       transform: translateY(-3px) !important;
-      color: var(--color-accent) !important;
+      color: #fff !important;
       border-color: var(--color-accent) !important;
-      background: rgba(118, 181, 77, 0.05) !important;
+      background: var(--color-primary-light) !important;
+    }
+    .history-portal-btn:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 4px;
     }
   `;
   document.head.appendChild(styleSheet);
