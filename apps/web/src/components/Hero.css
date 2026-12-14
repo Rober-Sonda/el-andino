@@ -41,6 +41,14 @@
   mix-blend-mode: screen;
 }
 
+.hero-steam--thermos {
+  left: 33.5%;
+  top: 24%;
+  width: 14.5%;
+  height: 20%;
+  opacity: 0.8;
+}
+
 .hero-steam span {
   position: absolute;
   bottom: -8%;
